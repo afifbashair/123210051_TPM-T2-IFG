@@ -5,11 +5,11 @@ import 'package:smart_finance/services/local_storage_service.dart';
 class TransactionProvider with ChangeNotifier {
   List<TransactionModel> _transactions = [];
 
-  /// 🔒 Getter (read-only)
+  ///Getter (read-only)
   List<TransactionModel> get transactions =>
       List.unmodifiable(_transactions);
 
-  /// 💰 TOTAL
+  ///TOTAL
   double get totalIncome => _transactions
       .where((t) => t.type == 'income')
       .fold(0, (sum, item) => sum + item.amount);
@@ -20,19 +20,19 @@ class TransactionProvider with ChangeNotifier {
 
   double get balance => totalIncome - totalExpense;
 
-  /// ➕ ADD
+  ///ADD
   Future<void> addTransaction(TransactionModel transaction) async {
     _transactions.insert(0, transaction); // terbaru di atas
     await _save();
   }
 
-  /// ❌ DELETE (BONUS A+)
+  ///DELETE (BONUS A+)
   Future<void> deleteTransaction(String id) async {
     _transactions.removeWhere((t) => t.id == id);
     await _save();
   }
 
-  /// ✏️ UPDATE (OPSIONAL)
+  ///UPDATE (OPSIONAL)
   Future<void> updateTransaction(TransactionModel updated) async {
     final index =
         _transactions.indexWhere((t) => t.id == updated.id);
@@ -43,7 +43,7 @@ class TransactionProvider with ChangeNotifier {
     }
   }
 
-  /// 📥 LOAD
+  ///LOAD
   Future<void> loadTransactions() async {
     _transactions = await LocalStorageService.loadTransactions();
 
@@ -53,7 +53,7 @@ class TransactionProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  /// 💾 SAVE (centralized)
+  ///SAVE (centralized)
   Future<void> _save() async {
     await LocalStorageService.saveTransactions(_transactions);
     notifyListeners();

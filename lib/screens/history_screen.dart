@@ -37,7 +37,7 @@ class HistoryScreen extends StatelessWidget {
                   child: ListTile(
                     contentPadding: const EdgeInsets.all(12),
 
-                    /// 🏷️ ICON KATEGORI
+                    ///ICON KATEGORI
                     leading: CircleAvatar(
                       backgroundColor:
                           isIncome ? Colors.green : Colors.red,
@@ -47,22 +47,22 @@ class HistoryScreen extends StatelessWidget {
                       ),
                     ),
 
-                    /// 📝 TITLE
+                    ///TITLE
                     title: Text(
                       t.title,
                       style: const TextStyle(
                           fontWeight: FontWeight.bold),
                     ),
 
-                    /// 💰 SUBTITLE
+                    ///SUBTITLE
                     subtitle: Text(
                       "${t.category} • ${Formatter.rupiah(t.amount)}",
                     ),
 
-                    /// ➡️ ARROW
+                    ///ARROW
                     trailing: const Icon(Icons.arrow_forward_ios, size: 16),
 
-                    /// 👉 TAP
+                    ///TAP
                     onTap: () {
                       Navigator.push(
                         context,

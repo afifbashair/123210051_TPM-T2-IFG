@@ -21,7 +21,7 @@ class DetailScreen extends StatelessWidget {
         child: Column(
           children: [
 
-            /// 💳 CARD UTAMA
+            ///CARD UTAMA
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),
@@ -67,7 +67,7 @@ class DetailScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            /// 📋 DETAIL INFO
+            ///DETAIL INFO
             _detailItem("Kategori", transaction.category),
             _detailItem(
               "Jenis",

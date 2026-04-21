@@ -23,7 +23,7 @@ class DashboardScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
 
-              /// 👋 HEADER
+              ///HEADER
               const Text(
                 "Smart Finance",
                 style: TextStyle(
@@ -34,7 +34,7 @@ class DashboardScreen extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              /// 💳 CARD SALDO
+              ///CARD SALDO
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
@@ -66,7 +66,7 @@ class DashboardScreen extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              /// 📊 INCOME & EXPENSE
+              ///INCOME & EXPENSE
               Row(
                 children: [
                   Expanded(
@@ -120,43 +120,43 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  /// 🔹 CARD KECIL
+  /// CARD KECIL
   Widget _miniCard({
-    required String title,
-    required double value,
-    required Color color,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: const [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 5,
-            offset: Offset(0, 3),
-          )
-        ],
-      ),
-      child: Column(
-        children: [
-          Text(title),
-          const SizedBox(height: 8),
-          Text(
-            "Rp $value",
-            style: TextStyle(
-              color: color,
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-            ),
+  required String title,
+  required double value,
+  required Color color,
+}) {
+  return Container(
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(16),
+      boxShadow: const [
+        BoxShadow(
+          color: Colors.black12,
+          blurRadius: 5,
+          offset: Offset(0, 3),
+        )
+      ],
+    ),
+    child: Column(
+      children: [
+        Text(title),
+        const SizedBox(height: 8),
+        Text(
+          Formatter.rupiah(value), 
+          style: TextStyle(
+            color: color,
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
           ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
+}
 
-  /// 🔹 MENU BUTTON
+  /// MENU BUTTON
   Widget _menuButton(
     BuildContext context, {
     required IconData icon,

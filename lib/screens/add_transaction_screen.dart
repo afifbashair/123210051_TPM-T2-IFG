@@ -87,7 +87,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             child: Column(
               children: [
 
-                /// 📝 JUDUL
+                ///JUDUL
                 TextFormField(
                   controller: titleController,
                   textInputAction: TextInputAction.next,
@@ -106,7 +106,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
                 const SizedBox(height: 16),
 
-                /// 💰 NOMINAL
+                ///NOMINAL
                 TextFormField(
                   controller: amountController,
                   keyboardType: TextInputType.number,
@@ -135,7 +135,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
                 const SizedBox(height: 16),
 
-                /// 🏷️ KATEGORI
+                ///KATEGORI
                 DropdownButtonFormField<String>(
                   value: selectedCategory,
                   items: categories
@@ -157,7 +157,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
                 const SizedBox(height: 16),
 
-                /// 📅 DATE PICKER
+                ///DATE PICKER
                 InkWell(
                   onTap: pickDate,
                   child: InputDecorator(
@@ -176,7 +176,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
                 const SizedBox(height: 16),
 
-                /// 🔁 TIPE (SEGMENT STYLE)
+                ///TIPE (SEGMENT STYLE)
                 Row(
                   children: [
                     Expanded(
@@ -203,7 +203,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
                 const SizedBox(height: 30),
 
-                /// 💾 BUTTON
+                ///BUTTON
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
